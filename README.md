@@ -75,24 +75,26 @@ pcb-vision-qc/
 
 ## Quickstart
 
-Requires Python 3.12, [`uv`](https://docs.astral.sh/uv/), and an NVIDIA GPU (CUDA 12.8 for RTX 50-series).
+Requires Python 3.12 and [`uv`](https://docs.astral.sh/uv/). Scripts automatically select **CUDA**, **Apple Silicon (MPS)**, or **CPU** and fall back gracefully across Windows, macOS, and Linux fonts.
 
 ```bash
-# 1. Install pinned dependencies into an isolated .venv
+# 1. Clone repo & install pinned dependencies into an isolated .venv
+git clone https://github.com/Lortscheeb/pcb-aoi-vision-qc.git
+cd pcb-aoi-vision-qc
 uv sync --no-build
 
-# 2. Verify GPU & CUDA execution
-.venv/Scripts/python.exe scripts/verify_gpu.py
+# 2. Verify accelerator (CUDA / MPS / CPU) & disable Ultralytics telemetry
+uv run python scripts/verify_gpu.py
 
 # 3. Clone DeepPCB (public research benchmark) and convert to YOLO format
 git clone --depth 1 https://github.com/tangsanli5201/DeepPCB.git data/raw/DeepPCB
-.venv/Scripts/python.exe scripts/convert_deeppcb.py
+uv run python scripts/convert_deeppcb.py
 
 # 4. Train YOLO11s locally (~8 min on RTX 5070 Ti)
-.venv/Scripts/python.exe scripts/train_pcb.py
+uv run python scripts/train_pcb.py
 
 # 5. Render the 1080p AOI demo MP4 + preview GIF from unseen held-out test boards
-.venv/Scripts/python.exe scripts/build_demo_v3.py
+uv run python scripts/build_demo_v3.py
 ```
 
 ---

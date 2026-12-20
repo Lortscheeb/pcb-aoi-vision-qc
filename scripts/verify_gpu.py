@@ -1,9 +1,8 @@
-"""Step 3: Verify RTX 5070 Ti CUDA support and disable Ultralytics telemetry."""
+"""Verify accelerator support (CUDA / MPS / CPU) and disable Ultralytics telemetry."""
 
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -12,8 +11,8 @@ import imageio_ffmpeg
 import supervision as sv
 import torch
 import torchvision
-from ultralytics import settings as yolo_settings
 import ultralytics
+from ultralytics import settings as yolo_settings
 
 
 def main() -> None:
@@ -25,27 +24,32 @@ def main() -> None:
     print(f"OpenCV: {cv2.__version__}")
     print(f"imageio-ffmpeg: {imageio_ffmpeg.__version__}")
 
-    if not torch.cuda.is_available():
-        raise RuntimeError("CUDA is not available in PyTorch.")
+    if torch.cuda.is_available():
+        device_idx = 0
+        props = torch.cuda.get_device_properties(device_idx)
+        cap = torch.cuda.get_device_capability(device_idx)
+        arch_list = torch.cuda.get_arch_list()
+        print(f"GPU: {props.name}")
+        print(f"Compute capability: sm_{cap[0]}{cap[1]} (supported: {', '.join(arch_list)})")
+        print(f"Total VRAM: {props.total_memory / (1024**3):.2f} GiB")
 
-    device_idx = 0
-    props = torch.cuda.get_device_properties(device_idx)
-    cap = torch.cuda.get_device_capability(device_idx)
-    arch_list = torch.cuda.get_arch_list()
-    print(f"GPU: {props.name}")
-    print(f"Compute capability: sm_{cap[0]}{cap[1]} (supported: {', '.join(arch_list)})")
-    print(f"Total VRAM: {props.total_memory / (1024**3):.2f} GiB")
+        # Smoke-test actual CUDA kernel execution on the GPU (catches arch mismatch)
+        a = torch.randn((1024, 1024), device="cuda", dtype=torch.float16)
+        b = torch.randn((1024, 1024), device="cuda", dtype=torch.float16)
+        c = a @ b
+        torch.cuda.synchronize()
+        print(f"CUDA FP16 matmul OK: shape={tuple(c.shape)}, mean={c.float().mean().item():.4f}")
+    elif getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
+        a = torch.randn((512, 512), device="mps")
+        b = torch.randn((512, 512), device="mps")
+        c = a @ b
+        print(f"Apple Silicon MPS matmul OK: shape={tuple(c.shape)}, mean={c.mean().item():.4f}")
+    else:
+        print("Accelerator: CPU only (training will be slower; inference still works cleanly)")
 
-    # Smoke-test actual CUDA kernel execution on the GPU (catches sm_120 mismatch)
-    a = torch.randn((1024, 1024), device="cuda", dtype=torch.float16)
-    b = torch.randn((1024, 1024), device="cuda", dtype=torch.float16)
-    c = a @ b
-    torch.cuda.synchronize()
-    print(f"CUDA FP16 matmul OK: shape={tuple(c.shape)}, mean={c.float().mean().item():.4f}")
-
-    # Disable Ultralytics telemetry (sync=False)
+    # Disable Ultralytics telemetry (sync=False) using cross-platform settings path
     yolo_settings.update({"sync": False})
-    settings_path = Path(os.environ.get("APPDATA", "")) / "Ultralytics" / "settings.json"
+    settings_path = Path(yolo_settings.file)
     if not settings_path.exists():
         raise RuntimeError(f"Expected Ultralytics settings file not found at {settings_path}")
     try:
