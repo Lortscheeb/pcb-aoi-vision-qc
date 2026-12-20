@@ -30,6 +30,7 @@ from pathlib import Path
 import cv2
 import imageio_ffmpeg
 import numpy as np
+import torch
 from PIL import Image, ImageDraw, ImageFont
 from ultralytics import YOLO
 
@@ -85,8 +86,35 @@ CLASS_SHORT = {
 }
 
 
-def load_font(name: str, size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(Path("C:/Windows/Fonts") / name), size=size)
+def select_device() -> int | str:
+    """Auto-select best available accelerator: CUDA GPU -> Apple Silicon MPS -> CPU."""
+    if torch.cuda.is_available():
+        return 0
+    if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
+def load_font(name: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Load TrueType font with cross-platform Windows -> macOS -> Linux -> Pillow fallback."""
+    is_mono = "consola" in name.lower()
+    is_bold = name.lower().endswith("b.ttf")
+    candidates = [
+        Path("C:/Windows/Fonts") / name,
+        # macOS fallbacks
+        Path("/System/Library/Fonts/Supplemental") / ("Courier New Bold.ttf" if (is_mono and is_bold) else "Courier New.ttf" if is_mono else "Arial Bold.ttf" if is_bold else "Arial.ttf"),
+        Path("/System/Library/Fonts/Helvetica.ttc"),
+        # Linux fallbacks
+        Path("/usr/share/fonts/truetype/dejavu") / ("DejaVuSansMono-Bold.ttf" if (is_mono and is_bold) else "DejaVuSansMono.ttf" if is_mono else "DejaVuSans-Bold.ttf" if is_bold else "DejaVuSans.ttf"),
+        Path("/usr/share/fonts/truetype/liberation") / ("LiberationMono-Bold.ttf" if (is_mono and is_bold) else "LiberationMono-Regular.ttf" if is_mono else "LiberationSans-Bold.ttf" if is_bold else "LiberationSans-Regular.ttf"),
+    ]
+    for p in candidates:
+        if p.exists():
+            try:
+                return ImageFont.truetype(str(p), size=size)
+            except OSError:
+                continue
+    return ImageFont.load_default(size=size)
 
 
 @dataclass
@@ -323,7 +351,7 @@ def place_attached_pill(
     return best_pos
 
 
-def select_boards(model: YOLO, conf_thresh: float = 0.55) -> list[BoardItem]:
+def select_boards(model: YOLO, device: int | str, conf_thresh: float = 0.55) -> list[BoardItem]:
     """Select 7 unseen held-out DeepPCB test boards (same held-out pool & best.pt as v1/v2)."""
     test_stems = sorted(p.stem for p in TEST_IMG_DIR.glob("*.jpg"))
     raw_temp = {p.name.replace("_temp.jpg", ""): p for p in RAW_PCB_DIR.rglob("*_temp.jpg")}
@@ -335,8 +363,8 @@ def select_boards(model: YOLO, conf_thresh: float = 0.55) -> list[BoardItem]:
             groups.setdefault(s[:5], []).append(s)
     group_keys = sorted(groups.keys())
 
-    # Warm up GPU once
-    model.predict(str(raw_test[groups[group_keys[0]][0]]), imgsz=640, conf=conf_thresh, device=0, verbose=False)
+    # Warm up accelerator once
+    model.predict(str(raw_test[groups[group_keys[0]][0]]), imgsz=640, conf=conf_thresh, device=device, verbose=False)
 
     # 7-board sequence (~20.1s total with 2.5s end card; first reject at ~0.95s)
     plan: list[tuple[bool, str | None]] = [
@@ -367,7 +395,7 @@ def select_boards(model: YOLO, conf_thresh: float = 0.55) -> list[BoardItem]:
                 if raw_bgr is None:
                     continue
 
-                res = model.predict(raw_bgr, imgsz=640, conf=conf_thresh, device=0, verbose=False)[0]
+                res = model.predict(raw_bgr, imgsz=640, conf=conf_thresh, device=device, verbose=False)[0]
                 infer_ms = float(res.speed.get("inference", 4.2))
                 dets: list[Detection] = []
                 if res.boxes is not None and len(res.boxes) > 0:
@@ -742,9 +770,10 @@ def main() -> None:
         raise FileNotFoundError(f"Missing trained weights: {BEST_WEIGHTS}")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("Loading YOLO11s best.pt and running real GPU inference on 7 unseen held-out test boards...", flush=True)
+    device = select_device()
+    print(f"Loading YOLO11s best.pt on device={device} and running real inference on 7 unseen held-out test boards...", flush=True)
     model = YOLO(str(BEST_WEIGHTS))
-    boards = select_boards(model, conf_thresh=0.55)
+    boards = select_boards(model, device=device, conf_thresh=0.55)
     avg_infer_ms = sum(b.infer_ms for b in boards) / len(boards)
 
     fonts = Fonts()

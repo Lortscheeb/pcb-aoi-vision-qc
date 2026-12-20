@@ -42,6 +42,15 @@ def ensure_weights() -> Path:
     return WEIGHTS_PATH
 
 
+def select_device() -> int | str:
+    """Auto-select best available accelerator: CUDA GPU -> Apple Silicon MPS -> CPU."""
+    if torch.cuda.is_available():
+        return 0
+    if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--val-only", action="store_true", help="Skip training and only evaluate existing best.pt")
@@ -50,14 +59,19 @@ def main() -> None:
     if not DATA_YAML.exists():
         raise FileNotFoundError(f"Missing dataset YAML: {DATA_YAML}")
 
+    device = select_device()
+    use_cuda = device == 0
+    print(f"Using device: {device}", flush=True)
+
     save_dir = RUNS_DIR / RUN_NAME
     best_pt = save_dir / "weights" / "best.pt"
     wall_s = 0.0
 
     if not args.val_only:
         weights = ensure_weights()
-        torch.cuda.empty_cache()
-        torch.cuda.reset_peak_memory_stats()
+        if use_cuda:
+            torch.cuda.empty_cache()
+            torch.cuda.reset_peak_memory_stats()
 
         # 1. Load pretrained YOLO11s backbone
         model = YOLO(str(weights))
@@ -71,8 +85,8 @@ def main() -> None:
             imgsz=640,            # Native DeepPCB crop resolution
             batch=16,
             workers=0,            # Safe on Windows
-            device=0,             # RTX 5070 Ti
-            amp=True,             # Fast FP16 mixed precision
+            device=device,
+            amp=use_cuda,         # Fast FP16 mixed precision on CUDA GPUs
             cos_lr=True,          # Smooth cosine learning-rate decay
             seed=42,
             project=str(RUNS_DIR),
@@ -81,7 +95,8 @@ def main() -> None:
             plots=True,           # Generates results.svg, confusion_matrix.svg, val_batch*_pred.jpg
             verbose=True,
         )
-        torch.cuda.synchronize()
+        if use_cuda:
+            torch.cuda.synchronize()
         wall_s = time.perf_counter() - t0
         save_dir = Path(results.save_dir)
         best_pt = save_dir / "weights" / "best.pt"
@@ -96,7 +111,7 @@ def main() -> None:
         imgsz=640,
         batch=16,
         workers=0,
-        device=0,
+        device=device,
         project=str(RUNS_DIR),
         name=f"{RUN_NAME}_val",
         exist_ok=True,
@@ -120,8 +135,8 @@ def main() -> None:
         "best_weights_sha256": hashlib.sha256(best_pt.read_bytes()).hexdigest(),
         "run_dir": str(save_dir),
         "wall_time_s": round(wall_s, 2),
-        "peak_vram_allocated_mib": round(torch.cuda.max_memory_allocated() / (1024**2), 1),
-        "peak_vram_reserved_mib": round(torch.cuda.max_memory_reserved() / (1024**2), 1),
+        "peak_vram_allocated_mib": round(torch.cuda.max_memory_allocated() / (1024**2), 1) if use_cuda else 0.0,
+        "peak_vram_reserved_mib": round(torch.cuda.max_memory_reserved() / (1024**2), 1) if use_cuda else 0.0,
         "overall": {
             "precision": round(float(val_res.box.mp), 4),
             "recall": round(float(val_res.box.mr), 4),
