@@ -1,0 +1,26 @@
+[project]
+name = "pcb-vision-qc"
+version = "0.1.0"
+description = "Real-time PCB defect detection and QC dashboard using YOLO11 and DeepPCB"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+    "ultralytics==8.4.250",
+    "supervision==0.34.1",
+    "opencv-python==5.1.0.95",
+    "imageio-ffmpeg==0.8.2",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+torchvision = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

@@ -1,0 +1,19 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Data, weights, and training outputs
+data/raw/
+data/yolo/
+weights/*.pt
+runs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Local briefs and drafts
+YOLO-*.md
+linkedin-post.txt
