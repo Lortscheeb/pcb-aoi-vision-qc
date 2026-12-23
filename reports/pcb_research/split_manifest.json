@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-23T01:48:30Z",
+  "git_commit_sha": "d0d9558fd8b756ec496e5569ccdcd400017bb8dc",
+  "evaluation_seed": 42,
+  "split_conversion_seed": 42,
+  "dataset_yaml_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\dataset.yaml",
+  "dataset_yaml_sha256": "abf5e39920a71121cd969fccc5de80036a77d0c4710f2b00976a17c8585ce096",
+  "primary_checkpoint_path": "C:\\Projects\\pcb-vision-qc\\runs\\train_yolo11s_e100\\weights\\best.pt",
+  "primary_checkpoint_bytes": 19182362,
+  "primary_checkpoint_sha256": "13fe29d7ddf54cf7907154e7b43dc290e43005ace442e912710f9b44911057c5",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "opencv": "5.1.0"
+  },
+  "leakage_checks": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0,
+    "passed": true
+  },
+  "totals": {
+    "total_images": 1500,
+    "total_boxes": 10013
+  },
+  "splits": {
+    "train": {
+      "image_count": 800,
+      "label_count": 800,
+      "empty_label_files": 0,
+      "total_boxes": 5485,
+      "mean_boxes_per_image": 6.856,
+      "image_dimensions": {
+        "640x640": 800
+      },
+      "per_class_boxes": {
+        "open": 1030,
+        "short": 830,
+        "mousebite": 1095,
+        "spur": 911,
+        "copper": 799,
+        "pin-hole": 820
+      },
+      "split_manifest_sha256": "a8f5c0c1a7f9c4bd74eab738d534964c9cafdf86cd2025ddff30d8ed770a6bc7",
+      "first_5_stems": [
+        "00041002",
+        "00041003",
+        "00041005",
+        "00041006",
+        "00041008"
+      ],
+      "last_5_stems": [
+        "92000104",
+        "92000105",
+        "92000108",
+        "92000109",
+        "92000110"
+      ]
+    },
+    "val": {
+      "image_count": 200,
+      "label_count": 200,
+      "empty_label_files": 0,
+      "total_boxes": 1388,
+      "mean_boxes_per_image": 6.94,
+      "image_dimensions": {
+        "640x640": 200
+      },
+      "per_class_boxes": {
+        "open": 253,
+        "short": 198,
+        "mousebite": 284,
+        "spur": 231,
+        "copper": 211,
+        "pin-hole": 211
+      },
+      "split_manifest_sha256": "474f2baf1835eeaec8adadf3d1e3270833c9706ce4444e63240462f119296b21",
+      "first_5_stems": [
+        "00041000",
+        "00041001",
+        "00041004",
+        "00041007",
+        "00041010"
+      ],
+      "last_5_stems": [
+        "92000090",
+        "92000102",
+        "92000103",
+        "92000106",
+        "92000107"
+      ]
+    },
+    "test": {
+      "image_count": 500,
+      "label_count": 500,
+      "empty_label_files": 0,
+      "total_boxes": 3140,
+      "mean_boxes_per_image": 6.28,
+      "image_dimensions": {
+        "640x640": 500
+      },
+      "per_class_boxes": {
+        "open": 659,
+        "short": 478,
+        "mousebite": 586,
+        "spur": 483,
+        "copper": 464,
+        "pin-hole": 470
+      },
+      "split_manifest_sha256": "a045848bbbff7b82710052149c5fdc34b878019b84b4c0905cc4e60593f15148",
+      "first_5_stems": [
+        "00041200",
+        "00041201",
+        "00041202",
+        "00041203",
+        "00041204"
+      ],
+      "last_5_stems": [
+        "92000115",
+        "92000116",
+        "92000117",
+        "92000118",
+        "92000119"
+      ]
+    }
+  }
+}

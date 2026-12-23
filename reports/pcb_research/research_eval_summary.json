@@ -1,0 +1,1942 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-23T01:50:51Z",
+  "git_commit_sha": "d0d9558fd8b756ec496e5569ccdcd400017bb8dc",
+  "seed": 42,
+  "iou_threshold": 0.5,
+  "checkpoint": {
+    "path": "C:\\Projects\\pcb-vision-qc\\runs\\train_yolo11s_e100\\weights\\best.pt",
+    "bytes": 19182362,
+    "sha256": "13fe29d7ddf54cf7907154e7b43dc290e43005ace442e912710f9b44911057c5"
+  },
+  "validation_summary": {
+    "image_count": 200,
+    "box_count": 1388,
+    "ms_per_image": 24.21,
+    "map": {
+      "mAP50": 0.9744,
+      "mAP50_95": 0.7428,
+      "per_class": {
+        "open": {
+          "AP50": 0.9852,
+          "AP50_95": 0.6882
+        },
+        "short": {
+          "AP50": 0.9531,
+          "AP50_95": 0.6472
+        },
+        "mousebite": {
+          "AP50": 0.9873,
+          "AP50_95": 0.7374
+        },
+        "spur": {
+          "AP50": 0.9699,
+          "AP50_95": 0.7199
+        },
+        "copper": {
+          "AP50": 0.9725,
+          "AP50_95": 0.8362
+        },
+        "pin-hole": {
+          "AP50": 0.9786,
+          "AP50_95": 0.8277
+        }
+      }
+    }
+  },
+  "test_summary": {
+    "image_count": 500,
+    "box_count": 3140,
+    "ms_per_image": 5.17,
+    "map": {
+      "mAP50": 0.9616,
+      "mAP50_95": 0.7334,
+      "per_class": {
+        "open": {
+          "AP50": 0.9751,
+          "AP50_95": 0.6561
+        },
+        "short": {
+          "AP50": 0.9039,
+          "AP50_95": 0.6111
+        },
+        "mousebite": {
+          "AP50": 0.9813,
+          "AP50_95": 0.7395
+        },
+        "spur": {
+          "AP50": 0.9474,
+          "AP50_95": 0.7
+        },
+        "copper": {
+          "AP50": 0.9716,
+          "AP50_95": 0.8442
+        },
+        "pin-hole": {
+          "AP50": 0.9902,
+          "AP50_95": 0.8499
+        }
+      }
+    }
+  },
+  "operating_points": {
+    "val_best_f1": {
+      "conf_threshold": 0.475,
+      "val_metrics": {
+        "conf_threshold": 0.475,
+        "iou_threshold": 0.5,
+        "total_gt": 1388,
+        "tp": 1288,
+        "fp": 43,
+        "fn": 100,
+        "micro_precision": 0.9677,
+        "micro_recall": 0.928,
+        "micro_f1": 0.9474,
+        "macro_precision": 0.9672,
+        "macro_recall": 0.9256,
+        "macro_f1": 0.9456,
+        "per_class": {
+          "open": {
+            "gt_count": 253,
+            "tp": 244,
+            "fp": 9,
+            "fn": 9,
+            "precision": 0.9644,
+            "recall": 0.9644,
+            "f1": 0.9644
+          },
+          "short": {
+            "gt_count": 198,
+            "tp": 178,
+            "fp": 12,
+            "fn": 20,
+            "precision": 0.9368,
+            "recall": 0.899,
+            "f1": 0.9175
+          },
+          "mousebite": {
+            "gt_count": 284,
+            "tp": 270,
+            "fp": 6,
+            "fn": 14,
+            "precision": 0.9783,
+            "recall": 0.9507,
+            "f1": 0.9643
+          },
+          "spur": {
+            "gt_count": 231,
+            "tp": 207,
+            "fp": 3,
+            "fn": 24,
+            "precision": 0.9857,
+            "recall": 0.8961,
+            "f1": 0.9388
+          },
+          "copper": {
+            "gt_count": 211,
+            "tp": 190,
+            "fp": 1,
+            "fn": 21,
+            "precision": 0.9948,
+            "recall": 0.9005,
+            "f1": 0.9453
+          },
+          "pin-hole": {
+            "gt_count": 211,
+            "tp": 199,
+            "fp": 12,
+            "fn": 12,
+            "precision": 0.9431,
+            "recall": 0.9431,
+            "f1": 0.9431
+          }
+        }
+      },
+      "test_metrics": {
+        "conf_threshold": 0.475,
+        "iou_threshold": 0.5,
+        "total_gt": 3140,
+        "tp": 2922,
+        "fp": 222,
+        "fn": 218,
+        "micro_precision": 0.9294,
+        "micro_recall": 0.9306,
+        "micro_f1": 0.93,
+        "macro_precision": 0.9315,
+        "macro_recall": 0.9289,
+        "macro_f1": 0.9282,
+        "per_class": {
+          "open": {
+            "gt_count": 659,
+            "tp": 623,
+            "fp": 22,
+            "fn": 36,
+            "precision": 0.9659,
+            "recall": 0.9454,
+            "f1": 0.9555
+          },
+          "short": {
+            "gt_count": 478,
+            "tp": 414,
+            "fp": 63,
+            "fn": 64,
+            "precision": 0.8679,
+            "recall": 0.8661,
+            "f1": 0.867
+          },
+          "mousebite": {
+            "gt_count": 586,
+            "tp": 560,
+            "fp": 27,
+            "fn": 26,
+            "precision": 0.954,
+            "recall": 0.9556,
+            "f1": 0.9548
+          },
+          "spur": {
+            "gt_count": 483,
+            "tp": 428,
+            "fp": 3,
+            "fn": 55,
+            "precision": 0.993,
+            "recall": 0.8861,
+            "f1": 0.9365
+          },
+          "copper": {
+            "gt_count": 464,
+            "tp": 431,
+            "fp": 6,
+            "fn": 33,
+            "precision": 0.9863,
+            "recall": 0.9289,
+            "f1": 0.9567
+          },
+          "pin-hole": {
+            "gt_count": 470,
+            "tp": 466,
+            "fp": 101,
+            "fn": 4,
+            "precision": 0.8219,
+            "recall": 0.9915,
+            "f1": 0.8987
+          }
+        }
+      }
+    },
+    "val_high_recall": {
+      "conf_threshold": 0.2,
+      "val_metrics": {
+        "conf_threshold": 0.2,
+        "iou_threshold": 0.5,
+        "total_gt": 1388,
+        "tp": 1332,
+        "fp": 140,
+        "fn": 56,
+        "micro_precision": 0.9049,
+        "micro_recall": 0.9597,
+        "micro_f1": 0.9315,
+        "macro_precision": 0.908,
+        "macro_recall": 0.9581,
+        "macro_f1": 0.9314,
+        "per_class": {
+          "open": {
+            "gt_count": 253,
+            "tp": 249,
+            "fp": 35,
+            "fn": 4,
+            "precision": 0.8768,
+            "recall": 0.9842,
+            "f1": 0.9274
+          },
+          "short": {
+            "gt_count": 198,
+            "tp": 185,
+            "fp": 31,
+            "fn": 13,
+            "precision": 0.8565,
+            "recall": 0.9343,
+            "f1": 0.8937
+          },
+          "mousebite": {
+            "gt_count": 284,
+            "tp": 276,
+            "fp": 32,
+            "fn": 8,
+            "precision": 0.8961,
+            "recall": 0.9718,
+            "f1": 0.9324
+          },
+          "spur": {
+            "gt_count": 231,
+            "tp": 219,
+            "fp": 10,
+            "fn": 12,
+            "precision": 0.9563,
+            "recall": 0.9481,
+            "f1": 0.9522
+          },
+          "copper": {
+            "gt_count": 211,
+            "tp": 198,
+            "fp": 2,
+            "fn": 13,
+            "precision": 0.99,
+            "recall": 0.9384,
+            "f1": 0.9635
+          },
+          "pin-hole": {
+            "gt_count": 211,
+            "tp": 205,
+            "fp": 30,
+            "fn": 6,
+            "precision": 0.8723,
+            "recall": 0.9716,
+            "f1": 0.9193
+          }
+        }
+      },
+      "test_metrics": {
+        "conf_threshold": 0.2,
+        "iou_threshold": 0.5,
+        "total_gt": 3140,
+        "tp": 3001,
+        "fp": 518,
+        "fn": 139,
+        "micro_precision": 0.8528,
+        "micro_recall": 0.9557,
+        "micro_f1": 0.9013,
+        "macro_precision": 0.8611,
+        "macro_recall": 0.9541,
+        "macro_f1": 0.9021,
+        "per_class": {
+          "open": {
+            "gt_count": 659,
+            "tp": 641,
+            "fp": 92,
+            "fn": 18,
+            "precision": 0.8745,
+            "recall": 0.9727,
+            "f1": 0.921
+          },
+          "short": {
+            "gt_count": 478,
+            "tp": 435,
+            "fp": 173,
+            "fn": 43,
+            "precision": 0.7155,
+            "recall": 0.91,
+            "f1": 0.8011
+          },
+          "mousebite": {
+            "gt_count": 586,
+            "tp": 571,
+            "fp": 70,
+            "fn": 15,
+            "precision": 0.8908,
+            "recall": 0.9744,
+            "f1": 0.9307
+          },
+          "spur": {
+            "gt_count": 483,
+            "tp": 444,
+            "fp": 18,
+            "fn": 39,
+            "precision": 0.961,
+            "recall": 0.9193,
+            "f1": 0.9397
+          },
+          "copper": {
+            "gt_count": 464,
+            "tp": 441,
+            "fp": 15,
+            "fn": 23,
+            "precision": 0.9671,
+            "recall": 0.9504,
+            "f1": 0.9587
+          },
+          "pin-hole": {
+            "gt_count": 470,
+            "tp": 469,
+            "fp": 150,
+            "fn": 1,
+            "precision": 0.7577,
+            "recall": 0.9979,
+            "f1": 0.8613
+          }
+        }
+      }
+    },
+    "val_high_precision": {
+      "conf_threshold": 0.6,
+      "val_metrics": {
+        "conf_threshold": 0.6,
+        "iou_threshold": 0.5,
+        "total_gt": 1388,
+        "tp": 1258,
+        "fp": 25,
+        "fn": 130,
+        "micro_precision": 0.9805,
+        "micro_recall": 0.9063,
+        "micro_f1": 0.942,
+        "macro_precision": 0.9802,
+        "macro_recall": 0.9049,
+        "macro_f1": 0.9407,
+        "per_class": {
+          "open": {
+            "gt_count": 253,
+            "tp": 237,
+            "fp": 5,
+            "fn": 16,
+            "precision": 0.9793,
+            "recall": 0.9368,
+            "f1": 0.9576
+          },
+          "short": {
+            "gt_count": 198,
+            "tp": 173,
+            "fp": 5,
+            "fn": 25,
+            "precision": 0.9719,
+            "recall": 0.8737,
+            "f1": 0.9202
+          },
+          "mousebite": {
+            "gt_count": 284,
+            "tp": 260,
+            "fp": 3,
+            "fn": 24,
+            "precision": 0.9886,
+            "recall": 0.9155,
+            "f1": 0.9506
+          },
+          "spur": {
+            "gt_count": 231,
+            "tp": 203,
+            "fp": 1,
+            "fn": 28,
+            "precision": 0.9951,
+            "recall": 0.8788,
+            "f1": 0.9333
+          },
+          "copper": {
+            "gt_count": 211,
+            "tp": 189,
+            "fp": 1,
+            "fn": 22,
+            "precision": 0.9947,
+            "recall": 0.8957,
+            "f1": 0.9426
+          },
+          "pin-hole": {
+            "gt_count": 211,
+            "tp": 196,
+            "fp": 10,
+            "fn": 15,
+            "precision": 0.9515,
+            "recall": 0.9289,
+            "f1": 0.94
+          }
+        }
+      },
+      "test_metrics": {
+        "conf_threshold": 0.6,
+        "iou_threshold": 0.5,
+        "total_gt": 3140,
+        "tp": 2853,
+        "fp": 153,
+        "fn": 287,
+        "micro_precision": 0.9491,
+        "micro_recall": 0.9086,
+        "micro_f1": 0.9284,
+        "macro_precision": 0.9503,
+        "macro_recall": 0.9074,
+        "macro_f1": 0.9263,
+        "per_class": {
+          "open": {
+            "gt_count": 659,
+            "tp": 601,
+            "fp": 11,
+            "fn": 58,
+            "precision": 0.982,
+            "recall": 0.912,
+            "f1": 0.9457
+          },
+          "short": {
+            "gt_count": 478,
+            "tp": 396,
+            "fp": 40,
+            "fn": 82,
+            "precision": 0.9083,
+            "recall": 0.8285,
+            "f1": 0.8665
+          },
+          "mousebite": {
+            "gt_count": 586,
+            "tp": 553,
+            "fp": 14,
+            "fn": 33,
+            "precision": 0.9753,
+            "recall": 0.9437,
+            "f1": 0.9592
+          },
+          "spur": {
+            "gt_count": 483,
+            "tp": 412,
+            "fp": 1,
+            "fn": 71,
+            "precision": 0.9976,
+            "recall": 0.853,
+            "f1": 0.9196
+          },
+          "copper": {
+            "gt_count": 464,
+            "tp": 426,
+            "fp": 5,
+            "fn": 38,
+            "precision": 0.9884,
+            "recall": 0.9181,
+            "f1": 0.952
+          },
+          "pin-hole": {
+            "gt_count": 470,
+            "tp": 465,
+            "fp": 82,
+            "fn": 5,
+            "precision": 0.8501,
+            "recall": 0.9894,
+            "f1": 0.9145
+          }
+        }
+      }
+    },
+    "demo_v3_conf_0.55": {
+      "conf_threshold": 0.55,
+      "val_metrics": {
+        "conf_threshold": 0.55,
+        "iou_threshold": 0.5,
+        "total_gt": 1388,
+        "tp": 1277,
+        "fp": 32,
+        "fn": 111,
+        "micro_precision": 0.9756,
+        "micro_recall": 0.92,
+        "micro_f1": 0.947,
+        "macro_precision": 0.9748,
+        "macro_recall": 0.9179,
+        "macro_f1": 0.9451,
+        "per_class": {
+          "open": {
+            "gt_count": 253,
+            "tp": 243,
+            "fp": 5,
+            "fn": 10,
+            "precision": 0.9798,
+            "recall": 0.9605,
+            "f1": 0.9701
+          },
+          "short": {
+            "gt_count": 198,
+            "tp": 174,
+            "fp": 9,
+            "fn": 24,
+            "precision": 0.9508,
+            "recall": 0.8788,
+            "f1": 0.9134
+          },
+          "mousebite": {
+            "gt_count": 284,
+            "tp": 265,
+            "fp": 4,
+            "fn": 19,
+            "precision": 0.9851,
+            "recall": 0.9331,
+            "f1": 0.9584
+          },
+          "spur": {
+            "gt_count": 231,
+            "tp": 207,
+            "fp": 1,
+            "fn": 24,
+            "precision": 0.9952,
+            "recall": 0.8961,
+            "f1": 0.9431
+          },
+          "copper": {
+            "gt_count": 211,
+            "tp": 190,
+            "fp": 1,
+            "fn": 21,
+            "precision": 0.9948,
+            "recall": 0.9005,
+            "f1": 0.9453
+          },
+          "pin-hole": {
+            "gt_count": 211,
+            "tp": 198,
+            "fp": 12,
+            "fn": 13,
+            "precision": 0.9429,
+            "recall": 0.9384,
+            "f1": 0.9406
+          }
+        }
+      },
+      "test_metrics": {
+        "conf_threshold": 0.55,
+        "iou_threshold": 0.5,
+        "total_gt": 3140,
+        "tp": 2887,
+        "fp": 180,
+        "fn": 253,
+        "micro_precision": 0.9413,
+        "micro_recall": 0.9194,
+        "micro_f1": 0.9302,
+        "macro_precision": 0.9427,
+        "macro_recall": 0.918,
+        "macro_f1": 0.9282,
+        "per_class": {
+          "open": {
+            "gt_count": 659,
+            "tp": 612,
+            "fp": 15,
+            "fn": 47,
+            "precision": 0.9761,
+            "recall": 0.9287,
+            "f1": 0.9518
+          },
+          "short": {
+            "gt_count": 478,
+            "tp": 404,
+            "fp": 50,
+            "fn": 74,
+            "precision": 0.8899,
+            "recall": 0.8452,
+            "f1": 0.867
+          },
+          "mousebite": {
+            "gt_count": 586,
+            "tp": 557,
+            "fp": 18,
+            "fn": 29,
+            "precision": 0.9687,
+            "recall": 0.9505,
+            "f1": 0.9595
+          },
+          "spur": {
+            "gt_count": 483,
+            "tp": 421,
+            "fp": 2,
+            "fn": 62,
+            "precision": 0.9953,
+            "recall": 0.8716,
+            "f1": 0.9294
+          },
+          "copper": {
+            "gt_count": 464,
+            "tp": 427,
+            "fp": 5,
+            "fn": 37,
+            "precision": 0.9884,
+            "recall": 0.9203,
+            "f1": 0.9531
+          },
+          "pin-hole": {
+            "gt_count": 470,
+            "tp": 466,
+            "fp": 90,
+            "fn": 4,
+            "precision": 0.8381,
+            "recall": 0.9915,
+            "f1": 0.9084
+          }
+        }
+      }
+    },
+    "per_class_val_calibrated": {
+      "open": {
+        "val_optimal_conf": 0.55,
+        "val_f1": 0.9701,
+        "test_precision_at_val_opt": 0.9761,
+        "test_recall_at_val_opt": 0.9287,
+        "test_f1_at_val_opt": 0.9518
+      },
+      "short": {
+        "val_optimal_conf": 0.6,
+        "val_f1": 0.9202,
+        "test_precision_at_val_opt": 0.9083,
+        "test_recall_at_val_opt": 0.8285,
+        "test_f1_at_val_opt": 0.8665
+      },
+      "mousebite": {
+        "val_optimal_conf": 0.45,
+        "val_f1": 0.9661,
+        "test_precision_at_val_opt": 0.9492,
+        "test_recall_at_val_opt": 0.9556,
+        "test_f1_at_val_opt": 0.9524
+      },
+      "spur": {
+        "val_optimal_conf": 0.15,
+        "val_f1": 0.9528,
+        "test_precision_at_val_opt": 0.9449,
+        "test_recall_at_val_opt": 0.9234,
+        "test_f1_at_val_opt": 0.934
+      },
+      "copper": {
+        "val_optimal_conf": 0.2,
+        "val_f1": 0.9635,
+        "test_precision_at_val_opt": 0.9671,
+        "test_recall_at_val_opt": 0.9504,
+        "test_f1_at_val_opt": 0.9587
+      },
+      "pin-hole": {
+        "val_optimal_conf": 0.675,
+        "val_f1": 0.944,
+        "test_precision_at_val_opt": 0.8721,
+        "test_recall_at_val_opt": 0.9723,
+        "test_f1_at_val_opt": 0.9195
+      }
+    }
+  },
+  "failure_analysis": {
+    "conf_threshold": 0.475,
+    "total_fp": 222,
+    "total_fn": 218,
+    "fp_type_counts": {
+      "background_fp": 160,
+      "class_confusion": 29,
+      "class_and_loc_error": 8,
+      "localization_error": 16,
+      "duplicate_detection": 9
+    },
+    "fp_type_by_class": {
+      "open": {
+        "class_confusion": 5,
+        "background_fp": 9,
+        "duplicate_detection": 4,
+        "localization_error": 4
+      },
+      "short": {
+        "background_fp": 45,
+        "class_and_loc_error": 2,
+        "localization_error": 8,
+        "class_confusion": 6,
+        "duplicate_detection": 2
+      },
+      "mousebite": {
+        "background_fp": 12,
+        "class_confusion": 6,
+        "duplicate_detection": 2,
+        "localization_error": 3,
+        "class_and_loc_error": 4
+      },
+      "spur": {
+        "class_confusion": 2,
+        "class_and_loc_error": 1
+      },
+      "copper": {
+        "background_fp": 2,
+        "class_confusion": 2,
+        "localization_error": 1,
+        "class_and_loc_error": 1
+      },
+      "pin-hole": {
+        "background_fp": 92,
+        "class_confusion": 8,
+        "duplicate_detection": 1
+      }
+    },
+    "top_confusion_pairs": {
+      "mousebite->pin-hole": 5,
+      "mousebite->open": 5,
+      "spur->short": 5,
+      "open->mousebite": 3,
+      "copper->pin-hole": 2,
+      "pin-hole->mousebite": 2,
+      "short->copper": 1,
+      "short->pin-hole": 1,
+      "copper->spur": 1,
+      "short->spur": 1,
+      "copper->short": 1,
+      "spur->copper": 1
+    },
+    "fn_by_class": {
+      "short": 64,
+      "open": 36,
+      "copper": 33,
+      "spur": 55,
+      "mousebite": 26,
+      "pin-hole": 4
+    },
+    "fn_sub_threshold_count": 144,
+    "median_tp_box_area_px": 1176.0,
+    "median_fn_box_area_px": 1295.5,
+    "top_fp_examples": [
+      {
+        "image_index": 137,
+        "stem": "12100157",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12100157.jpg",
+        "pred_class": "copper",
+        "confidence": 0.9185,
+        "pred_box": [
+          85.1,
+          86.5,
+          118.4,
+          123.5
+        ],
+        "fp_type": "class_confusion",
+        "best_gt_iou": 0.931,
+        "related_gt_class": "short"
+      },
+      {
+        "image_index": 21,
+        "stem": "12000001",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000001.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.876,
+        "pred_box": [
+          569.5,
+          304.5,
+          600.5,
+          334.5
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 421,
+        "stem": "90100004",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100004.jpg",
+        "pred_class": "copper",
+        "confidence": 0.875,
+        "pred_box": [
+          293.2,
+          5.5,
+          334.2,
+          45.8
+        ],
+        "fp_type": "class_confusion",
+        "best_gt_iou": 0.895,
+        "related_gt_class": "spur"
+      },
+      {
+        "image_index": 26,
+        "stem": "12000085",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000085.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8643,
+        "pred_box": [
+          247.2,
+          250.2,
+          278.2,
+          280.8
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 26,
+        "stem": "12000085",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000085.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8589,
+        "pred_box": [
+          247.5,
+          514.0,
+          278.0,
+          545.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 34,
+        "stem": "12000593",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000593.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8579,
+        "pred_box": [
+          559.0,
+          261.0,
+          585.0,
+          289.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 159,
+        "stem": "12100179",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12100179.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8569,
+        "pred_box": [
+          542.0,
+          371.8,
+          584.0,
+          414.8
+        ],
+        "fp_type": "class_confusion",
+        "best_gt_iou": 0.875,
+        "related_gt_class": "short"
+      },
+      {
+        "image_index": 33,
+        "stem": "12000204",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000204.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.856,
+        "pred_box": [
+          402.0,
+          112.0,
+          433.0,
+          141.5
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 421,
+        "stem": "90100004",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100004.jpg",
+        "pred_class": "mousebite",
+        "confidence": 0.856,
+        "pred_box": [
+          549.0,
+          423.0,
+          582.0,
+          449.0
+        ],
+        "fp_type": "localization_error",
+        "best_gt_iou": 0.485,
+        "related_gt_class": "mousebite"
+      },
+      {
+        "image_index": 441,
+        "stem": "90100027",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100027.jpg",
+        "pred_class": "short",
+        "confidence": 0.853,
+        "pred_box": [
+          499.0,
+          45.6,
+          576.0,
+          70.8
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 21,
+        "stem": "12000001",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000001.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8511,
+        "pred_box": [
+          570.0,
+          569.5,
+          600.0,
+          599.5
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 27,
+        "stem": "12000102",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000102.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8501,
+        "pred_box": [
+          377.5,
+          249.0,
+          408.5,
+          280.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 27,
+        "stem": "12000102",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000102.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8491,
+        "pred_box": [
+          469.8,
+          377.2,
+          498.8,
+          406.2
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 434,
+        "stem": "90100019",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100019.jpg",
+        "pred_class": "mousebite",
+        "confidence": 0.8486,
+        "pred_box": [
+          222.5,
+          141.1,
+          289.0,
+          216.9
+        ],
+        "fp_type": "class_confusion",
+        "best_gt_iou": 0.916,
+        "related_gt_class": "pin-hole"
+      },
+      {
+        "image_index": 453,
+        "stem": "90100042",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100042.jpg",
+        "pred_class": "copper",
+        "confidence": 0.8481,
+        "pred_box": [
+          122.8,
+          451.0,
+          151.2,
+          478.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 32,
+        "stem": "12000187",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000187.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8447,
+        "pred_box": [
+          147.8,
+          514.0,
+          179.2,
+          544.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 33,
+        "stem": "12000204",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000204.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8389,
+        "pred_box": [
+          403.0,
+          375.0,
+          432.5,
+          404.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 25,
+        "stem": "12000068",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000068.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8364,
+        "pred_box": [
+          591.5,
+          249.0,
+          623.5,
+          280.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 26,
+        "stem": "12000085",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000085.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8335,
+        "pred_box": [
+          297.5,
+          250.5,
+          328.5,
+          281.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 25,
+        "stem": "12000068",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000068.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8267,
+        "pred_box": [
+          592.0,
+          512.5,
+          624.0,
+          544.5
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 31,
+        "stem": "12000171",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000171.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8223,
+        "pred_box": [
+          490.5,
+          441.0,
+          522.5,
+          472.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 27,
+        "stem": "12000102",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000102.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8208,
+        "pred_box": [
+          377.5,
+          513.0,
+          408.5,
+          545.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 27,
+        "stem": "12000102",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000102.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.8164,
+        "pred_box": [
+          469.0,
+          112.8,
+          499.0,
+          142.5
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      },
+      {
+        "image_index": 26,
+        "stem": "12000085",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12000085.jpg",
+        "pred_class": "pin-hole",
+        "confidence": 0.814,
+        "pred_box": [
+          120.8,
+          488.0,
+          152.0,
+          517.0
+        ],
+        "fp_type": "background_fp",
+        "best_gt_iou": 0.0,
+        "related_gt_class": null
+      }
+    ],
+    "top_fn_examples": [
+      {
+        "image_index": 296,
+        "stem": "13000215",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\13000215.jpg",
+        "gt_class": "mousebite",
+        "gt_box": [
+          52.0,
+          169.0,
+          83.0,
+          195.0
+        ],
+        "box_area_px": 806.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 52,
+        "stem": "12100017",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12100017.jpg",
+        "gt_class": "mousebite",
+        "gt_box": [
+          103.0,
+          322.0,
+          131.0,
+          355.0
+        ],
+        "box_area_px": 924.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 447,
+        "stem": "90100035",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100035.jpg",
+        "gt_class": "short",
+        "gt_box": [
+          152.0,
+          585.0,
+          182.0,
+          616.0
+        ],
+        "box_area_px": 930.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 343,
+        "stem": "44000023",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\44000023.jpg",
+        "gt_class": "spur",
+        "gt_box": [
+          530.0,
+          230.0,
+          555.0,
+          268.0
+        ],
+        "box_area_px": 950.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 52,
+        "stem": "12100017",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12100017.jpg",
+        "gt_class": "spur",
+        "gt_box": [
+          100.0,
+          365.0,
+          131.0,
+          396.0
+        ],
+        "box_area_px": 961.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 354,
+        "stem": "44000034",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\44000034.jpg",
+        "gt_class": "spur",
+        "gt_box": [
+          354.0,
+          229.0,
+          388.0,
+          259.0
+        ],
+        "box_area_px": 1020.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 474,
+        "stem": "90100066",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100066.jpg",
+        "gt_class": "short",
+        "gt_box": [
+          218.0,
+          279.0,
+          251.0,
+          310.0
+        ],
+        "box_area_px": 1023.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 194,
+        "stem": "12300073",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12300073.jpg",
+        "gt_class": "open",
+        "gt_box": [
+          149.0,
+          247.0,
+          177.0,
+          285.0
+        ],
+        "box_area_px": 1064.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 38,
+        "stem": "12100003",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12100003.jpg",
+        "gt_class": "open",
+        "gt_box": [
+          163.0,
+          297.0,
+          192.0,
+          334.0
+        ],
+        "box_area_px": 1073.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 437,
+        "stem": "90100022",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100022.jpg",
+        "gt_class": "spur",
+        "gt_box": [
+          157.0,
+          225.0,
+          190.0,
+          258.0
+        ],
+        "box_area_px": 1089.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 352,
+        "stem": "44000032",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\44000032.jpg",
+        "gt_class": "mousebite",
+        "gt_box": [
+          348.0,
+          28.0,
+          387.0,
+          56.0
+        ],
+        "box_area_px": 1092.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 283,
+        "stem": "13000202",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\13000202.jpg",
+        "gt_class": "copper",
+        "gt_box": [
+          208.0,
+          239.0,
+          241.0,
+          273.0
+        ],
+        "box_area_px": 1122.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 266,
+        "stem": "12300236",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12300236.jpg",
+        "gt_class": "spur",
+        "gt_box": [
+          266.0,
+          459.0,
+          299.0,
+          494.0
+        ],
+        "box_area_px": 1155.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 332,
+        "stem": "44000012",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\44000012.jpg",
+        "gt_class": "copper",
+        "gt_box": [
+          225.0,
+          68.0,
+          259.0,
+          102.0
+        ],
+        "box_area_px": 1156.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 456,
+        "stem": "90100045",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100045.jpg",
+        "gt_class": "short",
+        "gt_box": [
+          127.0,
+          46.0,
+          161.0,
+          80.0
+        ],
+        "box_area_px": 1156.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 375,
+        "stem": "44000056",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\44000056.jpg",
+        "gt_class": "mousebite",
+        "gt_box": [
+          347.0,
+          25.0,
+          381.0,
+          60.0
+        ],
+        "box_area_px": 1190.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 442,
+        "stem": "90100028",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100028.jpg",
+        "gt_class": "copper",
+        "gt_box": [
+          260.0,
+          202.0,
+          295.0,
+          236.0
+        ],
+        "box_area_px": 1190.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 264,
+        "stem": "12300234",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12300234.jpg",
+        "gt_class": "short",
+        "gt_box": [
+          60.0,
+          281.0,
+          91.0,
+          320.0
+        ],
+        "box_area_px": 1209.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 434,
+        "stem": "90100019",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100019.jpg",
+        "gt_class": "mousebite",
+        "gt_box": [
+          310.0,
+          239.0,
+          352.0,
+          268.0
+        ],
+        "box_area_px": 1218.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 436,
+        "stem": "90100021",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100021.jpg",
+        "gt_class": "short",
+        "gt_box": [
+          354.0,
+          411.0,
+          385.0,
+          452.0
+        ],
+        "box_area_px": 1271.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 468,
+        "stem": "90100059",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100059.jpg",
+        "gt_class": "short",
+        "gt_box": [
+          106.0,
+          335.0,
+          144.0,
+          369.0
+        ],
+        "box_area_px": 1292.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 366,
+        "stem": "44000047",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\44000047.jpg",
+        "gt_class": "spur",
+        "gt_box": [
+          99.0,
+          71.0,
+          134.0,
+          108.0
+        ],
+        "box_area_px": 1295.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 474,
+        "stem": "90100066",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\90100066.jpg",
+        "gt_class": "copper",
+        "gt_box": [
+          380.0,
+          226.0,
+          416.0,
+          262.0
+        ],
+        "box_area_px": 1296.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      },
+      {
+        "image_index": 169,
+        "stem": "12100189",
+        "image_path": "C:\\Projects\\pcb-vision-qc\\data\\yolo\\images\\test\\12100189.jpg",
+        "gt_class": "spur",
+        "gt_box": [
+          568.0,
+          200.0,
+          607.0,
+          234.0
+        ],
+        "box_area_px": 1326.0,
+        "fn_reason": "completely_missed",
+        "best_same_class_sub_conf": 0.0,
+        "best_same_class_sub_iou": 0.0,
+        "conflicting_pred_class": null
+      }
+    ]
+  },
+  "gallery_tile_counts": {
+    "fp_gallery_tiles": 12,
+    "fn_gallery_tiles": 12
+  },
+  "clean_template_audit": {
+    "available": true,
+    "clean_boards_evaluated": 500,
+    "ms_per_image": 2.81,
+    "sweep": [
+      {
+        "conf_threshold": 0.25,
+        "clean_boards_evaluated": 500,
+        "boards_with_false_alarm": 165,
+        "board_false_alarm_rate": 0.33,
+        "total_fp_boxes": 392,
+        "mean_fp_per_clean_board": 0.784,
+        "fp_by_class": {
+          "mousebite": 36,
+          "pin-hole": 115,
+          "spur": 7,
+          "short": 164,
+          "copper": 9,
+          "open": 61
+        }
+      },
+      {
+        "conf_threshold": 0.35,
+        "clean_boards_evaluated": 500,
+        "boards_with_false_alarm": 131,
+        "board_false_alarm_rate": 0.262,
+        "total_fp_boxes": 285,
+        "mean_fp_per_clean_board": 0.57,
+        "fp_by_class": {
+          "pin-hole": 101,
+          "mousebite": 23,
+          "spur": 5,
+          "copper": 5,
+          "short": 116,
+          "open": 35
+        }
+      },
+      {
+        "conf_threshold": 0.475,
+        "clean_boards_evaluated": 500,
+        "boards_with_false_alarm": 97,
+        "board_false_alarm_rate": 0.194,
+        "total_fp_boxes": 202,
+        "mean_fp_per_clean_board": 0.404,
+        "fp_by_class": {
+          "pin-hole": 88,
+          "mousebite": 13,
+          "copper": 2,
+          "short": 80,
+          "open": 18,
+          "spur": 1
+        }
+      },
+      {
+        "conf_threshold": 0.5,
+        "clean_boards_evaluated": 500,
+        "boards_with_false_alarm": 91,
+        "board_false_alarm_rate": 0.182,
+        "total_fp_boxes": 187,
+        "mean_fp_per_clean_board": 0.374,
+        "fp_by_class": {
+          "pin-hole": 85,
+          "mousebite": 12,
+          "copper": 2,
+          "short": 73,
+          "open": 14,
+          "spur": 1
+        }
+      },
+      {
+        "conf_threshold": 0.55,
+        "clean_boards_evaluated": 500,
+        "boards_with_false_alarm": 80,
+        "board_false_alarm_rate": 0.16,
+        "total_fp_boxes": 165,
+        "mean_fp_per_clean_board": 0.33,
+        "fp_by_class": {
+          "pin-hole": 81,
+          "mousebite": 9,
+          "copper": 2,
+          "short": 62,
+          "open": 10,
+          "spur": 1
+        }
+      },
+      {
+        "conf_threshold": 0.65,
+        "clean_boards_evaluated": 500,
+        "boards_with_false_alarm": 58,
+        "board_false_alarm_rate": 0.116,
+        "total_fp_boxes": 127,
+        "mean_fp_per_clean_board": 0.254,
+        "fp_by_class": {
+          "pin-hole": 72,
+          "mousebite": 9,
+          "short": 40,
+          "copper": 1,
+          "spur": 1,
+          "open": 4
+        }
+      },
+      {
+        "conf_threshold": 0.75,
+        "clean_boards_evaluated": 500,
+        "boards_with_false_alarm": 38,
+        "board_false_alarm_rate": 0.076,
+        "total_fp_boxes": 77,
+        "mean_fp_per_clean_board": 0.154,
+        "fp_by_class": {
+          "pin-hole": 53,
+          "short": 22,
+          "copper": 1,
+          "open": 1
+        }
+      },
+      {
+        "conf_threshold": 0.85,
+        "clean_boards_evaluated": 500,
+        "boards_with_false_alarm": 7,
+        "board_false_alarm_rate": 0.014,
+        "total_fp_boxes": 9,
+        "mean_fp_per_clean_board": 0.018,
+        "fp_by_class": {
+          "pin-hole": 8,
+          "short": 1
+        }
+      }
+    ]
+  },
+  "robustness_stress": [
+    {
+      "id": "grayscale_3ch",
+      "label": "Grayscale (3-ch Lum)",
+      "mAP50": 0.961,
+      "mAP50_95": 0.733,
+      "micro_precision": 0.929,
+      "micro_recall": 0.9299,
+      "micro_f1": 0.9295,
+      "delta_mAP50": -0.0006,
+      "delta_micro_f1": -0.0005,
+      "ms_per_image": 2.95
+    },
+    {
+      "id": "grayscale_low_contrast",
+      "label": "Grayscale Low-Contrast",
+      "mAP50": 0.9579,
+      "mAP50_95": 0.7114,
+      "micro_precision": 0.9412,
+      "micro_recall": 0.9118,
+      "micro_f1": 0.9262,
+      "delta_mAP50": -0.0037,
+      "delta_micro_f1": -0.0038,
+      "ms_per_image": 3.12
+    },
+    {
+      "id": "blur_mild_s1",
+      "label": "Gaussian Blur (s=1.0)",
+      "mAP50": 0.9339,
+      "mAP50_95": 0.3641,
+      "micro_precision": 0.8912,
+      "micro_recall": 0.8978,
+      "micro_f1": 0.8945,
+      "delta_mAP50": -0.0277,
+      "delta_micro_f1": -0.0355,
+      "ms_per_image": 2.97
+    },
+    {
+      "id": "blur_mod_s2",
+      "label": "Gaussian Blur (s=2.0)",
+      "mAP50": 0.8545,
+      "mAP50_95": 0.2428,
+      "micro_precision": 0.8695,
+      "micro_recall": 0.7726,
+      "micro_f1": 0.8182,
+      "delta_mAP50": -0.1071,
+      "delta_micro_f1": -0.1118,
+      "ms_per_image": 2.97
+    },
+    {
+      "id": "blur_sev_s3.5",
+      "label": "Gaussian Blur (s=3.5)",
+      "mAP50": 0.5553,
+      "mAP50_95": 0.1374,
+      "micro_precision": 0.8179,
+      "micro_recall": 0.3732,
+      "micro_f1": 0.5126,
+      "delta_mAP50": -0.4063,
+      "delta_micro_f1": -0.4174,
+      "ms_per_image": 2.87
+    },
+    {
+      "id": "lighting_dark",
+      "label": "Lighting: Dark (-35%)",
+      "mAP50": 0.9576,
+      "mAP50_95": 0.7141,
+      "micro_precision": 0.9362,
+      "micro_recall": 0.9156,
+      "micro_f1": 0.9258,
+      "delta_mAP50": -0.004,
+      "delta_micro_f1": -0.0042,
+      "ms_per_image": 2.88
+    },
+    {
+      "id": "lighting_bright",
+      "label": "Lighting: Bright (+20%)",
+      "mAP50": 0.9617,
+      "mAP50_95": 0.7174,
+      "micro_precision": 0.9313,
+      "micro_recall": 0.928,
+      "micro_f1": 0.9297,
+      "delta_mAP50": 0.0001,
+      "delta_micro_f1": -0.0003,
+      "ms_per_image": 3.04
+    },
+    {
+      "id": "lighting_uneven",
+      "label": "Lighting: Uneven Grad",
+      "mAP50": 0.9629,
+      "mAP50_95": 0.7346,
+      "micro_precision": 0.9331,
+      "micro_recall": 0.9334,
+      "micro_f1": 0.9333,
+      "delta_mAP50": 0.0013,
+      "delta_micro_f1": 0.0033,
+      "ms_per_image": 3.05
+    },
+    {
+      "id": "rotation_5deg",
+      "label": "Rotation (+5 deg)",
+      "mAP50": 0.9268,
+      "mAP50_95": 0.6956,
+      "micro_precision": 0.828,
+      "micro_recall": 0.9232,
+      "micro_f1": 0.8731,
+      "delta_mAP50": -0.0348,
+      "delta_micro_f1": -0.0569,
+      "ms_per_image": 3.07
+    },
+    {
+      "id": "rotation_15deg",
+      "label": "Rotation (+15 deg)",
+      "mAP50": 0.7847,
+      "mAP50_95": 0.2325,
+      "micro_precision": 0.695,
+      "micro_recall": 0.8441,
+      "micro_f1": 0.7623,
+      "delta_mAP50": -0.1769,
+      "delta_micro_f1": -0.1677,
+      "ms_per_image": 3.27
+    },
+    {
+      "id": "rotation_90deg",
+      "label": "Rotation (90 deg)",
+      "mAP50": 0.9489,
+      "mAP50_95": 0.739,
+      "micro_precision": 0.8943,
+      "micro_recall": 0.9162,
+      "micro_f1": 0.9051,
+      "delta_mAP50": -0.0127,
+      "delta_micro_f1": -0.0249,
+      "ms_per_image": 2.9
+    },
+    {
+      "id": "rotation_180deg",
+      "label": "Rotation (180 deg)",
+      "mAP50": 0.9624,
+      "mAP50_95": 0.7017,
+      "micro_precision": 0.9224,
+      "micro_recall": 0.9274,
+      "micro_f1": 0.9249,
+      "delta_mAP50": 0.0008,
+      "delta_micro_f1": -0.0051,
+      "ms_per_image": 3.03
+    }
+  ],
+  "existing_artifact_ablations": [
+    {
+      "label": "YOLO11s best.pt (ep33, 640)",
+      "checkpoint": "runs\\train_yolo11s_e100\\weights\\best.pt",
+      "checkpoint_bytes": 19182362,
+      "imgsz": 640,
+      "nms_iou": 0.7,
+      "mAP50": 0.9616,
+      "mAP50_95": 0.7334,
+      "micro_precision": 0.9294,
+      "micro_recall": 0.9306,
+      "micro_f1": 0.93,
+      "ms_per_image": 3.02
+    },
+    {
+      "label": "YOLO11s best.pt (imgsz=512)",
+      "checkpoint": "runs\\train_yolo11s_e100\\weights\\best.pt",
+      "checkpoint_bytes": 19182362,
+      "imgsz": 512,
+      "nms_iou": 0.7,
+      "mAP50": 0.9454,
+      "mAP50_95": 0.4667,
+      "micro_precision": 0.9012,
+      "micro_recall": 0.9032,
+      "micro_f1": 0.9022,
+      "ms_per_image": 6.84
+    },
+    {
+      "label": "YOLO11s best.pt (imgsz=768)",
+      "checkpoint": "runs\\train_yolo11s_e100\\weights\\best.pt",
+      "checkpoint_bytes": 19182362,
+      "imgsz": 768,
+      "nms_iou": 0.7,
+      "mAP50": 0.9662,
+      "mAP50_95": 0.6426,
+      "micro_precision": 0.9277,
+      "micro_recall": 0.9312,
+      "micro_f1": 0.9294,
+      "ms_per_image": 9.9
+    },
+    {
+      "label": "YOLO11s best.pt (nms_iou=0.45)",
+      "checkpoint": "runs\\train_yolo11s_e100\\weights\\best.pt",
+      "checkpoint_bytes": 19182362,
+      "imgsz": 640,
+      "nms_iou": 0.45,
+      "mAP50": 0.9619,
+      "mAP50_95": 0.7322,
+      "micro_precision": 0.9323,
+      "micro_recall": 0.9303,
+      "micro_f1": 0.9313,
+      "ms_per_image": 3.03
+    },
+    {
+      "label": "YOLO11s best.pt (nms_iou=0.60)",
+      "checkpoint": "runs\\train_yolo11s_e100\\weights\\best.pt",
+      "checkpoint_bytes": 19182362,
+      "imgsz": 640,
+      "nms_iou": 0.6,
+      "mAP50": 0.9619,
+      "mAP50_95": 0.7326,
+      "micro_precision": 0.9314,
+      "micro_recall": 0.9303,
+      "micro_f1": 0.9308,
+      "ms_per_image": 2.66
+    },
+    {
+      "label": "YOLO11s last.pt (ep58, 640)",
+      "checkpoint": "runs\\train_yolo11s_e100\\weights\\last.pt",
+      "checkpoint_bytes": 19182362,
+      "imgsz": 640,
+      "nms_iou": 0.7,
+      "mAP50": 0.9703,
+      "mAP50_95": 0.5822,
+      "micro_precision": 0.9214,
+      "micro_recall": 0.9551,
+      "micro_f1": 0.9379,
+      "ms_per_image": 1.54
+    },
+    {
+      "label": "YOLO11n smoke (ep1, 640)",
+      "checkpoint": "runs\\smoke_yolo11n_e1\\weights\\best.pt",
+      "checkpoint_bytes": 5504730,
+      "imgsz": 640,
+      "nms_iou": 0.7,
+      "mAP50": 0.0408,
+      "mAP50_95": 0.0209,
+      "micro_precision": 0.0206,
+      "micro_recall": 0.0204,
+      "micro_f1": 0.0205,
+      "ms_per_image": 6.78
+    }
+  ]
+}
